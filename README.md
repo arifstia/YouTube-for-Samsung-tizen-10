@@ -40,9 +40,10 @@ An ad-free YouTube TV modification package built specifically for **Samsung Tize
 The `.wgt` attached to the GitHub release is **unsigned**. A Samsung TV will not install it as-is; you must sign it with a Samsung certificate before installing.
 
 1. Download `youtube-mod-for-tizen.wgt` from the [v1.0.0 release](https://github.com/arifstia/YouTube-for-Samsung-tizen-10/releases/tag/v1.0.0).
-2. Sign the package using **Tizen Studio** (Certificate Manager + Package Manager) or **Apps2Samsung**:
+2. Sign the package using **Tizen Studio** (Certificate Manager + Package Manager) or **[Apps2Samsung](https://apps2samsung.com/)**:
    - With Tizen Studio: create or use a Samsung TV certificate, then sign `youtube-mod-for-tizen.wgt` with `tizen package -t wgt -s <certificate-profile> -- youtube-mod-for-tizen.wgt`.
    - With Apps2Samsung: sign the `.wgt` with your Samsung account, then install it to the TV over the same network.
+   - Apps2Samsung official links: [Website](https://apps2samsung.com/) · [GitHub](https://github.com/Apps2Samsung/Apps2Samsung) · [Releases](https://github.com/Apps2Samsung/Apps2Samsung/releases).
 3. Enable **Developer Mode** on the TV (Apps → enter `12345` on the remote → Developer Mode ON → reboot), connect Tizen Studio / Apps2Samsung to the TV IP, and install the signed `.wgt`.
 4. Launch **YouTube mod for tizen 10** from the TV's Apps screen.
 
