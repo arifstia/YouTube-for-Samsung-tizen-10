@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.id.md)
 
-![Version](https://img.shields.io/badge/version-v1.0.0-red)
+![Version](https://img.shields.io/badge/version-v1.0.1-red)
 ![Target](https://img.shields.io/badge/target-Samsung%20Tizen%209.0%2B%20%2F%2010.0-1428A0)
 ![Platform](https://img.shields.io/badge/platform-Tizen%20TV-blue)
 ![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-orange)
@@ -25,6 +25,7 @@ An ad-free YouTube TV modification package for **Samsung Tizen 9.0+ (9.0 & 10.0)
 - **SHA-256 integrity check** — `verifyIntegrity` in `loader.js` hashes `tv_user.js` and `index.html` with `crypto.subtle` and compares them to the hashes embedded at build time. If either file is modified, a warning banner is shown and the app is clearly marked as not an official release.
 - **Remote shortcuts** — Yellow opens the mod menu, Green toggles SponsorBlock, Blue reloads the app, and `0` toggles Audio-Only mode.
 - **Multi-language UI** — Indonesian, English, Malay, Spanish, Japanese, Arabic, Vietnamese, and Thai.
+- **Google login QR fix** — the Google sign-in QR code (`ytlr-qr-code-renderer` / `qrCodeRenderer`) is no longer hidden by the Shopping filter, while ad QR codes (`ytlr-ad-qr-code-renderer` / `adQrCodeRenderer`) stay blocked.
 - **Plus** — anti-idle prompt removal, Shorts hiding, performance/power-saving mode, and an in-app update checker.
 
 ## Compatibility
@@ -35,6 +36,7 @@ An ad-free YouTube TV modification package for **Samsung Tizen 9.0+ (9.0 & 10.0)
 | Tested on | Tizen 10.0 / Chromium 130 |
 | Tested TV | Samsung `UA50UE100FKXXD` (`KANTSU2E`, `2103.1`) |
 | Default TV identity | Cobalt 27 LTS (`27.lts.30`, `Starboard/18`) |
+| Version | `1.0.1` |
 | Package ID | `YTModTz10A` |
 | Application ID | `YTModTz10A.YouTubeModForTizen10` |
 | Package format | `.wgt` (unsigned in releases) |
@@ -44,7 +46,7 @@ An ad-free YouTube TV modification package for **Samsung Tizen 9.0+ (9.0 & 10.0)
 
 The `.wgt` attached to the GitHub release is **unsigned**. A Samsung TV will not install it as-is; you must sign it with a Samsung certificate before installing.
 
-1. Download `youtube-mod-for-tizen.wgt` from the [v1.0.0 release](https://github.com/arifstia/YouTube-for-Samsung-tizen-10/releases/tag/v1.0.0).
+1. Download `youtube-mod-for-tizen.wgt` from the [v1.0.1 release](https://github.com/arifstia/YouTube-for-Samsung-tizen-10/releases/tag/v1.0.1).
 2. Sign the package using **Tizen Studio** (Certificate Manager + Package Manager) or **[Apps2Samsung](https://apps2samsung.com/)**:
    - With Tizen Studio: create or use a Samsung TV certificate, then sign `youtube-mod-for-tizen.wgt` with `tizen package -t wgt -s <certificate-profile> -- youtube-mod-for-tizen.wgt`.
    - With Apps2Samsung: sign the `.wgt` with your Samsung account, then install it to the TV over the same network.
@@ -92,13 +94,13 @@ node --check tv_user.js
 
 At startup, `loader.js` runs `verifyIntegrity()`, which computes the SHA-256 of `tv_user.js` and `index.html` using `crypto.subtle.digest` and compares the results with the hashes embedded in `loader.js`. If a file does not match (for example, because the package was modified or unpacked/repacked without rebuilding), a warning banner is shown for a few seconds stating that the app has been modified, is not an official release, and is free and must not be sold, before the app continues to launch.
 
-Official checksums for release `v1.0.0`:
+Official checksums for release `v1.0.1`:
 
 | File | SHA-256 |
 | --- | --- |
-| `youtube-mod-for-tizen.wgt` | `1e28f43f0c84d2349f66b8e9d3916e6e631e16a86825cad3aa8541c35fdd3eb6` |
-| `tv_user.js` (inside `.wgt`) | `72ffe92fd16d1933310a4ed8e711445aed82252f376a7f8e84fec11c8e8aa600` |
-| `index.html` (inside `.wgt`) | `fec32f522cb9d6a9e3e65d71c860f91319237fd09e72615abc172aac7f48e9a7` |
+| `youtube-mod-for-tizen.wgt` | `7771e2d32797c73b39c3d0a7c5883d1b814d5d5d53eff32a4a82121acd59fe1d` |
+| `tv_user.js` (inside `.wgt`) | `e46717e59ff9ab617d25bdc8bf113a1fa84c8e3c86a4abac2ca529d14839955b` |
+| `index.html` (inside `.wgt`) | `5f1bd3168dc61fcbf6a3286e43512f6e6aeff25a79d9e1fc343736a4a8290899` |
 
 The check is a soft warning, not a hard block: it helps identify modified copies but does not prevent a modified app from running.
 

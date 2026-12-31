@@ -4581,7 +4581,7 @@
 
     /* ---------- v2.5.1 mod helpers ---------- */
 
-    var APP_VERSION = '1.0.0';
+    var APP_VERSION = '1.0.1';
     setTimeout(function () { syncLoaderPref('setUaMode', uaMode()); syncLoaderPref('setLang', lang()); }, 1500);
     var AUDIO_ONLY_KEY = 'ytmod_audio_only';
     var MINI_PROG_KEY = 'ytmod_mini_progress';
@@ -5004,7 +5004,7 @@
                 css += '#' + MENU_ID + '#' + MENU_ID + ' .m-shell .m-notch-txt{padding-left:0!important;padding-right:0!important;text-align:center!important;-webkit-transform:none!important;transform:none!important;}';
             }
             if (hideShopEnabled()) {
-                css += 'ytlr-shopping-overlay-renderer,ytlr-shopping-panel-renderer,ytlr-shopping-product-carousel-renderer,ytlr-shopping-timely-shelf-renderer,ytlr-product-card-renderer,ytlr-product-list-renderer,ytlr-product-tag-renderer,ytlr-merch-shelf-renderer,ytlr-merchandise-shelf-renderer,ytlr-featured-product-banner-renderer,ytlr-in-video-product-renderer,ytlr-paid-content-overlay-renderer,ytlr-qr-code-renderer,ytlr-ad-qr-code-renderer,ytlr-companion-ad-renderer,ytlr-ad-companion-renderer,ytlr-engagement-panel-section-list-renderer[target-id*="shopping" i],ytlr-engagement-panel-section-list-renderer[target-id*="product" i],ytlr-engagement-panel-section-list-renderer[target-id*="merch" i],ytlr-engagement-panel-section-list-renderer[target-id*="ads" i],[data-type="shopping"],[data-type="product"],[data-testid*="shopping" i],[data-testid*="product" i],[data-testid*="qr-ad" i],[aria-label*="Shopping" i],[aria-label*="Belanja" i],[aria-label*="View products" i],[aria-label*="Lihat produk" i],[aria-label*="Produk" i]{display:none!important;visibility:hidden!important;pointer-events:none!important;}';
+                css += 'ytlr-shopping-overlay-renderer,ytlr-shopping-panel-renderer,ytlr-shopping-product-carousel-renderer,ytlr-shopping-timely-shelf-renderer,ytlr-product-card-renderer,ytlr-product-list-renderer,ytlr-product-tag-renderer,ytlr-merch-shelf-renderer,ytlr-merchandise-shelf-renderer,ytlr-featured-product-banner-renderer,ytlr-in-video-product-renderer,ytlr-paid-content-overlay-renderer,ytlr-ad-qr-code-renderer,ytlr-companion-ad-renderer,ytlr-ad-companion-renderer,ytlr-engagement-panel-section-list-renderer[target-id*="shopping" i],ytlr-engagement-panel-section-list-renderer[target-id*="product" i],ytlr-engagement-panel-section-list-renderer[target-id*="merch" i],ytlr-engagement-panel-section-list-renderer[target-id*="ads" i],[data-type="shopping"],[data-type="product"],[data-testid*="shopping" i],[data-testid*="product" i],[data-testid*="qr-ad" i],[aria-label*="Shopping" i],[aria-label*="Belanja" i],[aria-label*="View products" i],[aria-label*="Lihat produk" i],[aria-label*="Produk" i]{display:none!important;visibility:hidden!important;pointer-events:none!important;}';
             }
             var acc = ACCENT_HEX[menuAccent()] || '#ff2e2e';
             var knobClr = (acc === '#f4f4f6') ? '#111214' : '#ffffff';
@@ -6486,7 +6486,7 @@
             if (obj.shoppingOverlayRenderer || obj.featuredProductBannerRenderer || obj.productListRenderer ||
                 obj.merchandiseShelfRenderer || obj.merchShelfRenderer || obj.shoppingTimelyShelfRenderer ||
                 obj.shoppingPanelRenderer || obj.shoppingProductCarouselRenderer || obj.inVideoProductRenderer ||
-                obj.productCardRenderer || obj.productTagRenderer || obj.qrCodeRenderer || obj.adQrCodeRenderer) return true;
+                obj.productCardRenderer || obj.productTagRenderer || obj.adQrCodeRenderer) return true;
             var m = collectBtnMeta(obj);
             if (m.icon && SHOP_ICON_RE.test(m.icon)) return true;
             if (m.panel && SHOP_PANEL_RE.test(m.panel)) return true;
@@ -6550,7 +6550,7 @@
             return false;
         }
         var AD_KEY_RE = /^(?:adPlacements|adSlots|adSlot|playerAds|playerAdParams|dynamicAdSlots|adBreak|adLayout|adClientParams|adLoggingData|adMetadata|adVideoExtension|adPlacement|promotedSparkles|promotedVideo|compactPromoted|linearAdSequence|mastheadAd|sparkleAd|paidContentOverlay|companionSlots|companionAd|adCompanion)/;
-        var SHOP_KEY_RE = /^(?:shoppingOverlay|shoppingPanel|shoppingProduct|shoppingTimely|shoppingCard|featuredProduct|productList|productCard|productCarousel|productTag|merchandiseShelf|merchShelf|merchandiseItem|inVideoProduct|qrCodeRenderer|adQrCodeRenderer|shoppingCompanion)/;
+        var SHOP_KEY_RE = /^(?:shoppingOverlay|shoppingPanel|shoppingProduct|shoppingTimely|shoppingCard|featuredProduct|productList|productCard|productCarousel|productTag|merchandiseShelf|merchShelf|merchandiseItem|inVideoProduct|adQrCodeRenderer|shoppingCompanion)/;
         function purgeAdKeys(node, depth) {
             if (!node || typeof node !== 'object' || depth > 12) return;
             var blockAds = adBlockEnabled();

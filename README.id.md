@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-![Versi](https://img.shields.io/badge/versi-v1.0.0-red)
+![Versi](https://img.shields.io/badge/versi-v1.0.1-red)
 ![Target](https://img.shields.io/badge/target-Samsung%20Tizen%209.0%2B%20%2F%2010.0-1428A0)
 ![Platform](https://img.shields.io/badge/platform-Tizen%20TV-blue)
 ![Lisensi](https://img.shields.io/badge/lisensi-CC%20BY--NC%204.0-orange)
@@ -25,6 +25,7 @@ Paket modifikasi YouTube TV tanpa iklan untuk **Samsung Tizen 9.0+ (9.0 & 10.0)*
 - **Cek integritas SHA-256** — `verifyIntegrity` di `loader.js` menghitung hash `tv_user.js` dan `index.html` dengan `crypto.subtle` lalu membandingkannya dengan hash yang ditanam saat build. Jika salah satu file dimodifikasi, banner peringatan ditampilkan dan aplikasi ditandai jelas sebagai bukan rilis resmi.
 - **Pintasan remote** — Kuning membuka menu mod, Hijau menyalakan/mematikan SponsorBlock, Biru memuat ulang aplikasi, dan `0` mengaktifkan mode Audio Only.
 - **UI multibahasa** — Indonesia, Inggris, Melayu, Spanyol, Jepang, Arab, Vietnam, dan Thailand.
+- **Perbaikan QR login Google** — kode QR login Google (`ytlr-qr-code-renderer` / `qrCodeRenderer`) tidak lagi ikut tersembunyi oleh filter Shopping, sementara QR iklan (`ytlr-ad-qr-code-renderer` / `adQrCodeRenderer`) tetap diblokir.
 - **Lainnya** — penghapus prompt anti-idle, penyembunyi Shorts, mode performa/hemat daya, dan pemeriksa pembaruan di dalam aplikasi.
 
 ## Kompatibilitas
@@ -35,6 +36,7 @@ Paket modifikasi YouTube TV tanpa iklan untuk **Samsung Tizen 9.0+ (9.0 & 10.0)*
 | Diuji pada | Tizen 10.0 / Chromium 130 |
 | TV uji | Samsung `UA50UE100FKXXD` (`KANTSU2E`, `2103.1`) |
 | Identitas TV default | Cobalt 27 LTS (`27.lts.30`, `Starboard/18`) |
+| Versi | `1.0.1` |
 | Package ID | `YTModTz10A` |
 | Application ID | `YTModTz10A.YouTubeModForTizen10` |
 | Format paket | `.wgt` (unsigned di rilis) |
@@ -44,7 +46,7 @@ Paket modifikasi YouTube TV tanpa iklan untuk **Samsung Tizen 9.0+ (9.0 & 10.0)*
 
 File `.wgt` yang dilampirkan pada rilis GitHub **masih unsigned**. TV Samsung tidak akan memasangnya apa adanya; Anda perlu menandatanganinya dengan sertifikat Samsung terlebih dahulu.
 
-1. Unduh `youtube-mod-for-tizen.wgt` dari [rilis v1.0.0](https://github.com/arifstia/YouTube-for-Samsung-tizen-10/releases/tag/v1.0.0).
+1. Unduh `youtube-mod-for-tizen.wgt` dari [rilis v1.0.1](https://github.com/arifstia/YouTube-for-Samsung-tizen-10/releases/tag/v1.0.1).
 2. Tandatangani paket menggunakan **Tizen Studio** (Certificate Manager + Package Manager) atau **[Apps2Samsung](https://apps2samsung.com/)**:
    - Dengan Tizen Studio: buat atau gunakan sertifikat TV Samsung, lalu tandatangani `youtube-mod-for-tizen.wgt` dengan `tizen package -t wgt -s <certificate-profile> -- youtube-mod-for-tizen.wgt`.
    - Dengan Apps2Samsung: tandatangani `.wgt` memakai akun Samsung Anda, lalu pasang ke TV melalui jaringan yang sama.
@@ -92,13 +94,13 @@ node --check tv_user.js
 
 Saat aplikasi dibuka, `loader.js` menjalankan `verifyIntegrity()` yang menghitung SHA-256 dari `tv_user.js` dan `index.html` memakai `crypto.subtle.digest`, lalu membandingkannya dengan hash yang tertanam di `loader.js`. Jika salah satu file tidak cocok (misalnya karena paket dimodifikasi atau dibongkar-pasang tanpa build ulang), banner peringatan ditampilkan beberapa detik yang menyatakan aplikasi telah dimodifikasi, bukan rilis resmi, gratis, dan dilarang diperjualbelikan, sebelum aplikasi lanjut dibuka.
 
-Checksum resmi untuk rilis `v1.0.0`:
+Checksum resmi untuk rilis `v1.0.1`:
 
 | File | SHA-256 |
 | --- | --- |
-| `youtube-mod-for-tizen.wgt` | `1e28f43f0c84d2349f66b8e9d3916e6e631e16a86825cad3aa8541c35fdd3eb6` |
-| `tv_user.js` (di dalam `.wgt`) | `72ffe92fd16d1933310a4ed8e711445aed82252f376a7f8e84fec11c8e8aa600` |
-| `index.html` (di dalam `.wgt`) | `fec32f522cb9d6a9e3e65d71c860f91319237fd09e72615abc172aac7f48e9a7` |
+| `youtube-mod-for-tizen.wgt` | `7771e2d32797c73b39c3d0a7c5883d1b814d5d5d53eff32a4a82121acd59fe1d` |
+| `tv_user.js` (di dalam `.wgt`) | `e46717e59ff9ab617d25bdc8bf113a1fa84c8e3c86a4abac2ca529d14839955b` |
+| `index.html` (di dalam `.wgt`) | `5f1bd3168dc61fcbf6a3286e43512f6e6aeff25a79d9e1fc343736a4a8290899` |
 
 Cek ini berupa peringatan lunak, bukan blokir keras: membantu mengenali salinan yang dimodifikasi, tetapi tidak mencegah aplikasi yang sudah diubah tetap berjalan.
 

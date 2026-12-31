@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.0.1] - 2026-12-31
+
+### Fixed
+
+- Fixed the Google login QR code being hidden by the Shopping filter (`ytlr-qr-code-renderer` & `qrCodeRenderer` are no longer blocked), while ad QR codes remain blocked (`ytlr-ad-qr-code-renderer` & `adQrCodeRenderer`).
+
+### Changed
+
+- Bumped app version to `1.0.1` (`config.xml`, `index.html`, `tv_user.js` `APP_VERSION`).
+- Updated release checksums for `v1.0.1`.
+
 ## [1.0.0] - 2026-12-31
 
 First release of the Samsung Tizen 9+ / 10.0 build.
