@@ -3,11 +3,11 @@
 [English](README.md)
 
 ![Versi](https://img.shields.io/badge/versi-v1.0.0-red)
-![Target](https://img.shields.io/badge/target-Samsung%20Tizen%2010.0%20%2F%20Chromium%20130-1428A0)
+![Target](https://img.shields.io/badge/target-Samsung%20Tizen%209.0%2B%20%2F%2010.0-1428A0)
 ![Platform](https://img.shields.io/badge/platform-Tizen%20TV-blue)
 ![Lisensi](https://img.shields.io/badge/lisensi-MIT-green)
 
-Paket modifikasi YouTube TV tanpa iklan yang dibangun khusus untuk **Samsung Tizen 10.0 / Chromium 130**. Diuji pada **Samsung `UA50UE100FKXXD`** (`KANTSU2E`, platform `2103.1`, Tizen 10.0).
+Paket modifikasi YouTube TV tanpa iklan untuk **Samsung Tizen 9.0+**, dibangun dan diuji pada **Tizen 10.0 / Chromium 130** dengan **Samsung `UA50UE100FKXXD`** (`KANTSU2E`, platform `2103.1`).
 
 > Ini adalah build pribadi yang tidak resmi. Tidak berafiliasi dengan, tidak didukung oleh, dan tidak disponsori oleh YouTube maupun Samsung. Gunakan dengan risiko sendiri dan hanya pada TV milik Anda.
 
@@ -19,7 +19,7 @@ Paket modifikasi YouTube TV tanpa iklan yang dibangun khusus untuk **Samsung Tiz
 - **Lirik Karaoke** — lirik tersinkron dan polos dari LRCLIB ditampilkan di atas video, dengan ukuran teks dan kecepatan gulir yang bisa diatur.
 - **Menu TV 10 tab** — Pemblokiran, Pemutaran, Karaoke, Tampilan, Audio DSP, Shorts, Sistem, Recycle Bin, Tentang, dan Lapor Bug. Dibuka dengan tombol **Kuning** di remote.
 - **5 tema menu** — Midnight, Ocean, Purple, Crimson, dan Emerald, masing-masing dengan pilihan warna aksen.
-- **Preset identitas TV (User-Agent)** — default **Cobalt 27** (`Cobalt/27.lts.30.1041523-gold`, Starboard/18), dengan pilihan **Samsung Cobalt 25**, **Cobalt**, dan **Native Tizen**. Versi Tizen pada UA yang dipalsukan dideteksi otomatis lewat `tizen.systeminfo` (`http://tizen.org/feature/platform.version`).
+- **Preset identitas TV (User-Agent)** — default **Cobalt 27 LTS** (`Cobalt/27.lts.30.1041523-gold`, Starboard/18), dengan pilihan **Samsung Cobalt 25**, **Cobalt**, dan **Native Tizen**. Versi Tizen yang ditulis ke UA yang dipalsukan dideteksi otomatis saat aplikasi dibuka lewat `tizen.systeminfo` (`http://tizen.org/feature/platform.version`).
 - **Pintasan remote** — Kuning membuka menu mod, Hijau menyalakan/mematikan SponsorBlock, Biru memuat ulang aplikasi, dan `0` mengaktifkan mode Audio Only.
 - **UI multibahasa** — Indonesia, Inggris, Melayu, Spanyol, Jepang, Arab, Vietnam, dan Thailand.
 - **Lainnya** — penghapus prompt anti-idle, penyembunyi Shorts, mode performa/hemat daya, dan pemeriksa pembaruan di dalam aplikasi.
@@ -28,9 +28,10 @@ Paket modifikasi YouTube TV tanpa iklan yang dibangun khusus untuk **Samsung Tiz
 
 | Item | Nilai |
 | --- | --- |
-| OS target | Samsung Tizen 10.0 |
-| Mesin | Chromium 130 |
+| OS target | Samsung Tizen 9.0+ (`required_version="9.0"`) |
+| Diuji pada | Tizen 10.0 / Chromium 130 |
 | TV uji | Samsung `UA50UE100FKXXD` (`KANTSU2E`, `2103.1`) |
+| Identitas TV default | Cobalt 27 LTS (`27.lts.30`, `Starboard/18`) |
 | Package ID | `YTModTz10A` |
 | Application ID | `YTModTz10A.YouTubeModForTizen10` |
 | Format paket | `.wgt` (unsigned di rilis) |
@@ -44,8 +45,23 @@ File `.wgt` yang dilampirkan pada rilis GitHub **masih unsigned**. TV Samsung ti
    - Dengan Tizen Studio: buat atau gunakan sertifikat TV Samsung, lalu tandatangani `youtube-mod-for-tizen.wgt` dengan `tizen package -t wgt -s <certificate-profile> -- youtube-mod-for-tizen.wgt`.
    - Dengan Apps2Samsung: tandatangani `.wgt` memakai akun Samsung Anda, lalu pasang ke TV melalui jaringan yang sama.
    - Tautan resmi Apps2Samsung: [Website](https://apps2samsung.com/) · [GitHub](https://github.com/Apps2Samsung/Apps2Samsung) · [Releases](https://github.com/Apps2Samsung/Apps2Samsung/releases).
-3. Aktifkan **Developer Mode** di TV (Aplikasi → masukkan `12345` di remote → Developer Mode ON → reboot), hubungkan Tizen Studio / Apps2Samsung ke IP TV, lalu pasang `.wgt` yang sudah ditandatangani.
-4. Jalankan **YouTube mod for tizen 10** dari layar Aplikasi TV.
+3. Aktifkan **Developer Mode** di TV:
+   - Buka **Aplikasi**, masukkan `12345` di remote, nyalakan **Developer Mode**, lalu reboot TV.
+   - Catat alamat IP TV (Pengaturan → Umum → Jaringan → Status Jaringan → Pengaturan IP).
+4. Pasang `.wgt` yang sudah ditandatangani menggunakan Tizen Studio / Apps2Samsung, atau secara manual lewat **Tizen CLI**:
+
+```bash
+# Hubungkan ke TV lewat jaringan
+sdb connect <TV_IP>
+
+# Tandatangani paket yang sudah diunduh dengan profil sertifikat TV Samsung
+tizen package -t wgt -s <certificate-profile> -- youtube-mod-for-tizen.wgt
+
+# Pasang paket yang sudah ditandatangani (device id dari `sdb devices` atau `tizen device list`)
+tizen install -n youtube-mod-for-tizen.wgt -t <device-id>
+```
+
+5. Jalankan **YouTube mod for tizen 10** dari layar Aplikasi TV.
 
 ## Build dari source
 

@@ -7,9 +7,9 @@
         <tizen:uri name=""/>
         <tizen:mime name=""/>
     </tizen:app-control>
-    <tizen:application id="YTModTz10A.YouTubeModForTizen10" package="YTModTz10A" required_version="10.0" launch_mode="single"/>
+    <tizen:application id="YTModTz10A.YouTubeModForTizen10" package="YTModTz10A" required_version="9.0" launch_mode="single"/>
     <author href="https://github.com/arifstia" email="arifstia@users.noreply.github.com">arifstia</author>
-    <description>YouTube Mod T10 (Personal Build for Samsung UA50UE100FKXXD, KANTSU2E / 2103.1 / Tizen 10.0 / Chromium 130): default Cobalt 27, SponsorBlock, 5-band Audio DSP, Karaoke lyrics, 10-tab menu.</description>
+    <description>YouTube Mod T10 (Personal Build for Samsung UA50UE100FKXXD, KANTSU2E / 2103.1 / Tizen 9+ / 10.0 (Chromium)): default Cobalt 27, SponsorBlock, 5-band Audio DSP, Karaoke lyrics, 10-tab menu.</description>
     <content src="index.html"/>
     <feature name="http://tizen.org/feature/screen.size.all"/>
     <icon src="icon.png"/>
