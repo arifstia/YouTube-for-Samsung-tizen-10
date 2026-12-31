@@ -5257,7 +5257,7 @@
             rows.push({ label: t('checkUpdate'), sub: t('checkUpdateSub'), value: 'v' + APP_VERSION, kind: 'action', change: checkForUpdates });
             rows.push({ label: t('changelog'), sub: t('changelogSub'), value: 'OPEN', kind: 'action', change: showChangelog });
             rows.push({ label: t('coffee'), sub: t('coffeeSub'), value: 'QR', kind: 'action', change: function () { showBmcQr(); } });
-            rows.push({ label: 'YouTube mod for tizen 10', sub: 'UA50UE100FKXXD • Chromium 130', value: 'v' + APP_VERSION, kind: 'info' });
+            rows.push({ label: 'YouTube mod for tizen 10', sub: 'GRATIS • Dilarang diperjualbelikan • github.com/arifstia/YouTube-for-Samsung-tizen-10', value: 'v' + APP_VERSION, kind: 'info' });
             rows.push({ label: t('uaMode'), sub: uaModeLabel(), value: uaMode(), kind: 'info' });
             rows.push({ label: lang() === 'id' ? 'Klien YouTube' : 'YouTube Client', sub: (ad.clientName || '-') + ' ' + (ad.clientVersion || ''), value: ad.hl + '/' + ad.gl, kind: 'info' });
         } else if (id === 'bug') {

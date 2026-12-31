@@ -5,10 +5,12 @@
 ![Version](https://img.shields.io/badge/version-v1.0.0-red)
 ![Target](https://img.shields.io/badge/target-Samsung%20Tizen%209.0%2B%20%2F%2010.0-1428A0)
 ![Platform](https://img.shields.io/badge/platform-Tizen%20TV-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+![License](https://img.shields.io/badge/license-CC%20BY--NC%204.0-orange)
 
-An ad-free YouTube TV modification package for **Samsung Tizen 9.0+**, built and tested on **Tizen 10.0 / Chromium 130** with a **Samsung `UA50UE100FKXXD`** (`KANTSU2E`, platform `2103.1`).
+An ad-free YouTube TV modification package for **Samsung Tizen 9.0+ (9.0 & 10.0)**, built and tested on **Tizen 10.0 / Chromium 130** with a **Samsung `UA50UE100FKXXD`** (`KANTSU2E`, platform `2103.1`).
 
+> **Free & non-commercial.** This app is distributed free of charge under **CC BY-NC 4.0**. Selling, rebranding for sale, or bundling it in a paid product is prohibited. Official source: `github.com/arifstia/YouTube-for-Samsung-tizen-10`.
+>
 > This is a personal, unofficial build. It is not affiliated with, endorsed by, or supported by YouTube or Samsung. Use it at your own risk and only on TVs you own.
 
 ## Features
@@ -20,6 +22,7 @@ An ad-free YouTube TV modification package for **Samsung Tizen 9.0+**, built and
 - **10-tab TV menu** — Blocking, Playback, Karaoke, Appearance, Audio DSP, Shorts, System, Recycle Bin, About, and Bug Report. Opens with the **Yellow** remote button.
 - **5 menu themes** — Midnight, Ocean, Purple, Crimson, and Emerald, each with a selectable accent color.
 - **TV identity presets (User-Agent)** — default **Cobalt 27 LTS** (`Cobalt/27.lts.30.1041523-gold`, Starboard/18), with **Samsung Cobalt 25**, **Cobalt**, and **Native Tizen** options. The Tizen version written into the spoofed UA is auto-detected at launch via `tizen.systeminfo` (`http://tizen.org/feature/platform.version`).
+- **SHA-256 integrity check** — `verifyIntegrity` in `loader.js` hashes `tv_user.js` and `index.html` with `crypto.subtle` and compares them to the hashes embedded at build time. If either file is modified, a warning banner is shown and the app is clearly marked as not an official release.
 - **Remote shortcuts** — Yellow opens the mod menu, Green toggles SponsorBlock, Blue reloads the app, and `0` toggles Audio-Only mode.
 - **Multi-language UI** — Indonesian, English, Malay, Spanish, Japanese, Arabic, Vietnamese, and Thai.
 - **Plus** — anti-idle prompt removal, Shorts hiding, performance/power-saving mode, and an in-app update checker.
@@ -35,6 +38,7 @@ An ad-free YouTube TV modification package for **Samsung Tizen 9.0+**, built and
 | Package ID | `YTModTz10A` |
 | Application ID | `YTModTz10A.YouTubeModForTizen10` |
 | Package format | `.wgt` (unsigned in releases) |
+| License | CC BY-NC 4.0 (free, non-commercial) |
 
 ## Installation
 
@@ -73,7 +77,7 @@ cd YouTube-for-Samsung-tizen-10
 ./build.sh
 ```
 
-`build.sh` copies `config.xml`, `icon.png`, `index.html`, `loader.js`, and `tv_user.js` into `dist/`, minifies both JS files with `terser --ecma 2020` (falling back to copying them unchanged if `terser` is not installed), and packages the result into `youtube-mod-for-tizen-10.wgt` using `package.py`.
+`build.sh` copies `config.xml`, `icon.png`, `index.html`, `loader.js`, and `tv_user.js` into `dist/`, minifies `tv_user.js` with `terser --ecma 2020` (falling back to copying it unchanged if `terser` is not installed), computes the SHA-256 of `dist/tv_user.js` and `dist/index.html` and embeds them into `dist/loader.js` (replacing `__AUTO_TV_SHA256__` and `__AUTO_INDEX_SHA256__`), then minifies `loader.js` with `terser --ecma 2020` and packages the result into `youtube-mod-for-tizen-10.wgt` using `package.py`.
 
 Check the JavaScript syntax without building:
 
@@ -84,23 +88,46 @@ node --check tv_user.js
 
 > The `.wgt` produced by `build.sh` is unsigned. Sign it before installing on a TV.
 
+## Integrity check
+
+At startup, `loader.js` runs `verifyIntegrity()`, which computes the SHA-256 of `tv_user.js` and `index.html` using `crypto.subtle.digest` and compares the results with the hashes embedded in `loader.js`. If a file does not match (for example, because the package was modified or unpacked/repacked without rebuilding), a warning banner is shown for a few seconds stating that the app has been modified, is not an official release, and is free and must not be sold, before the app continues to launch.
+
+Official checksums for release `v1.0.0`:
+
+| File | SHA-256 |
+| --- | --- |
+| `youtube-mod-for-tizen.wgt` | `1e28f43f0c84d2349f66b8e9d3916e6e631e16a86825cad3aa8541c35fdd3eb6` |
+| `tv_user.js` (inside `.wgt`) | `72ffe92fd16d1933310a4ed8e711445aed82252f376a7f8e84fec11c8e8aa600` |
+| `index.html` (inside `.wgt`) | `fec32f522cb9d6a9e3e65d71c860f91319237fd09e72615abc172aac7f48e9a7` |
+
+The check is a soft warning, not a hard block: it helps identify modified copies but does not prevent a modified app from running.
+
+## License
+
+This project is licensed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**. See the [LICENSE](LICENSE) file for the summary and <https://creativecommons.org/licenses/by-nc/4.0/legalcode> for the full legal text.
+
+- **Free** — you may use and share it for personal, non-commercial purposes.
+- **No resale** — you may not sell it, bundle it in a paid product, or use it commercially without written permission from the repository owner.
+- **Attribution** — credit `arifstia` and link back to <https://github.com/arifstia/YouTube-for-Samsung-tizen-10>.
+
 ## Repository layout
 
 | File | Purpose |
 | --- | --- |
 | `config.xml` | Tizen widget configuration (package metadata, privileges, metadata keys) |
 | `index.html` | Loading screen and window shell |
-| `loader.js` | ES5 bootstrap: sets the User-Agent, opens the YouTube TV window, injects `tv_user.js` |
+| `loader.js` | ES5 bootstrap: sets the User-Agent, verifies file integrity, opens the YouTube TV window, injects `tv_user.js` |
 | `tv_user.js` | Main TV user script: ad blocking, SponsorBlock, Audio DSP, karaoke, TV menu, translations |
 | `assets/buy-me-a-coffee.jpg` | Support QR image shown in the menu |
 | `icon.png` | Application icon |
-| `build.sh` / `package.py` | Build and `.wgt` packaging scripts |
+| `build.sh` / `package.py` | Build, SHA-256 embedding, and `.wgt` packaging scripts |
 | `README.md` / `README.id.md` | Documentation (English / Indonesian) |
 | `CHANGELOG.md` | Release history |
-| `LICENSE` | MIT License |
+| `LICENSE` | CC BY-NC 4.0 license notice |
 
 ## Troubleshooting
 
+- **"This app has been modified" warning** — the installed `tv_user.js` or `index.html` does not match the hashes embedded in `loader.js`. Re-download the official release; do not use modified copies.
 - **4K/HDR looks soft** — switch the TV identity preset in *System → TV Identity (User-Agent)* to **Native Tizen**. Changing the User-Agent requires closing and reopening the app.
 - **No lyrics found** — karaoke uses the LRCLIB database; instrumental or obscure tracks may have no match.
 - **Failed to install** — make sure the `.wgt` is signed with a Samsung certificate and that the TV is in Developer Mode.
@@ -108,4 +135,4 @@ node --check tv_user.js
 
 ## Disclaimer
 
-This project is provided for educational and personal use. It is not affiliated with YouTube or Samsung. All trademarks belong to their respective owners. You are responsible for complying with the terms of service of any platform you use.
+This project is provided for educational and personal, non-commercial use under CC BY-NC 4.0. It is not affiliated with YouTube or Samsung. All trademarks belong to their respective owners. You are responsible for complying with the terms of service of any platform you use.

@@ -6,6 +6,88 @@
     var SAMSUNG_COBALT_UA = 'Mozilla/5.0 (SMART-TV; LINUX; Tizen 10.0) Cobalt/25.lts.60.1035053-gold (unlike Gecko) v8/8.8.278.8-jit gles Starboard/15, Samsung_TV_KANTSU2E_2025/KANTSU2E (2103.1) (Samsung, UA50UE100FKXXD, Wired)';
     var COBALT27_UA = 'Mozilla/5.0 (SMART-TV; LINUX; Tizen 10.0) Cobalt/27.lts.30.1041523-gold (unlike Gecko) v8/12.6.228.20-jit gles Starboard/18, Samsung_TV_KANTSU2E_2025/KANTSU2E (2103.1) (Samsung, UA50UE100FKXXD, Wired)';
     var WINDOW_FEATURES = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no';
+    var OFFICIAL_REPO = 'github.com/arifstia/YouTube-for-Samsung-tizen-10';
+    var EXPECTED_TV_SHA256 = '__AUTO_TV_SHA256__';
+    var EXPECTED_INDEX_SHA256 = '__AUTO_INDEX_SHA256__';
+    var integrityChecked = false;
+
+    function toHex(buf) {
+        var bytes = new Uint8Array(buf);
+        var out = '';
+        for (var i = 0; i < bytes.length; i++) {
+            var h = bytes[i].toString(16);
+            out += (h.length === 1 ? '0' : '') + h;
+        }
+        return out;
+    }
+
+    function sha256File(path, cb) {
+        try {
+            if (!window.crypto || !window.crypto.subtle || typeof window.crypto.subtle.digest !== 'function') {
+                cb(null);
+                return;
+            }
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', path, true);
+            xhr.responseType = 'arraybuffer';
+            xhr.timeout = 5000;
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState !== 4) return;
+                if ((xhr.status === 200 || xhr.status === 0) && xhr.response) {
+                    window.crypto.subtle.digest('SHA-256', xhr.response).then(
+                        function (hash) { cb(toHex(hash)); },
+                        function () { cb(null); }
+                    );
+                } else {
+                    cb(null);
+                }
+            };
+            xhr.onerror = function () { cb(null); };
+            xhr.ontimeout = function () { cb(null); };
+            xhr.send();
+        } catch (_) {
+            cb(null);
+        }
+    }
+
+    function showTamperWarning() {
+        var el = document.getElementById('tamper-warn');
+        if (el) {
+            el.textContent = L(
+                'PERINGATAN: File aplikasi ini telah dimodifikasi dan bukan rilis resmi. Aplikasi ini GRATIS & dilarang diperjualbelikan. Unduh resmi di ' + OFFICIAL_REPO,
+                'WARNING: This app has been modified and is not an official release. This app is FREE and must not be sold. Official repo: ' + OFFICIAL_REPO
+            );
+            el.style.display = 'block';
+        }
+    }
+
+    function verifyIntegrity(done) {
+        if (integrityChecked ||
+            EXPECTED_TV_SHA256.indexOf('__AUTO_') === 0 ||
+            EXPECTED_INDEX_SHA256.indexOf('__AUTO_') === 0) {
+            done();
+            return;
+        }
+        integrityChecked = true;
+        var pending = 2;
+        var tampered = false;
+        var finish = function () {
+            if (tampered) {
+                showTamperWarning();
+                setTimeout(done, 2800);
+            } else {
+                done();
+            }
+        };
+        sha256File('tv_user.js', function (h1) {
+            if (h1 && h1 !== EXPECTED_TV_SHA256) tampered = true;
+            if (--pending === 0) finish();
+        });
+        sha256File('index.html', function (h2) {
+            if (h2 && h2 !== EXPECTED_INDEX_SHA256) tampered = true;
+            if (--pending === 0) finish();
+        });
+    }
     var appWin = null;
     var cachedMod = null;
     var isLaunching = false;
@@ -261,5 +343,5 @@
         } catch (_) {}
     }, 3000);
 
-    setTimeout(function () { launch(false); }, 80);
+    setTimeout(function () { verifyIntegrity(function () { launch(false); }); }, 80);
 })();
